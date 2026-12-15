@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-05T05:52:36.713342+00:00",
+  "timestamp": "2026-12-15T18:59:41.746554+00:00",
   "repo": "IETF-OPSAWG-WG/draft-ietf-opsawg-pcap",
   "labels": [
     {
@@ -11715,7 +11715,7 @@
       "labels": [],
       "body": "Add a new Decryption Secrets Block type for embedding IEEE 802.11 (Wi-Fi) decryption keys in pcapng files.\r\n\r\nThe secrets data uses a comma-separated quoted-string format with two fields per line: a key type and a key value. Five key types are defined: wep, wpa-pwd, wpa-psk, tk, and msk. This format is identical to the Wireshark 80211_keys UAT preference file, making it familiar to existing users.\r\n\r\nThe secrets type value 0x57694669 encodes the ASCII string \"WiFi\".\r\n\r\nReferences:\r\n* https://gitlab.com/wireshark/wireshark/-/merge_requests/24087",
       "createdAt": "2026-03-29T03:02:24Z",
-      "updatedAt": "2026-11-04T15:29:19Z",
+      "updatedAt": "2026-12-15T06:16:02Z",
       "baseRepository": "IETF-OPSAWG-WG/draft-ietf-opsawg-pcap",
       "baseRefName": "master",
       "baseRefOid": "1642087aef820b6239b2552e2c9f920a1e41bd5f",
@@ -11735,7 +11735,68 @@
           "updatedAt": "2026-11-04T15:29:19Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOAU54e88AAAABeeSOKQ",
+          "commit": {
+            "abbreviatedOid": "fe913f2"
+          },
+          "author": "mcr",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-14T21:33:38Z",
+          "updatedAt": "2026-12-14T21:33:39Z",
+          "comments": [
+            {
+              "originalPosition": 5,
+              "body": "This value looks fine, and it's the letters 'WiFi'\nI think this is a WEP session key, so maybe 0x'WEPS\" would be better?\n",
+              "createdAt": "2026-12-14T21:33:39Z",
+              "updatedAt": "2026-12-14T21:33:39Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOAU54e88AAAABeepYZw",
+          "commit": {
+            "abbreviatedOid": "fe913f2"
+          },
+          "author": "guyharris",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-14T21:59:07Z",
+          "updatedAt": "2026-12-14T21:59:07Z",
+          "comments": [
+            {
+              "originalPosition": 5,
+              "body": "> I think this is a WEP session key,\r\n\r\nTo quote the proposed specification:\r\n\r\n> The key type field is one of the following string values:\r\n> \r\n>  * `wep`: The key value is a hexadecimal WEP key (10, 26, or 32 hex digits for 40-bit, 104-bit, or 128-bit WEP).\r\n> \r\n>  * `wpa-pwd`: The key value is a WPA passphrase, optionally followed by a colon (':') and the SSID (e.g., `passphrase:MyNetwork`). When the SSID is omitted, the passphrase will be tried against SSIDs observed in the capture.\r\n> \r\n>  * `wpa-psk`: The key value is a hexadecimal WPA pre-shared key (64 hex digits representing 32 octets).\r\n> \r\n>  * `tk`: The key value is a hexadecimal Temporal Key, optionally followed by a colon (':'), the AP MLD MAC address, another colon, and the STA MLD MAC address (e.g., `0102...0f10:aabbccddeeff:112233445566`).\r\n> \r\n>   * `msk`: The key value is a hexadecimal Master Session Key.\r\n\r\nso it *could* be a WEP session key but it's not guaranteed to be a WEP session key.\r\n\r\n(Should the specification say \"hexadecimal WEP session key\"?)",
+              "createdAt": "2026-12-14T21:59:07Z",
+              "updatedAt": "2026-12-14T21:59:07Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOAU54e88AAAABejnPAg",
+          "commit": {
+            "abbreviatedOid": "fe913f2"
+          },
+          "author": "staticfloat",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T06:16:02Z",
+          "updatedAt": "2026-12-15T06:16:02Z",
+          "comments": [
+            {
+              "originalPosition": 5,
+              "body": "That's correct; the intent is to support a variety of 802.11 keys, with the ability to add more in the future if need be.",
+              "createdAt": "2026-12-15T06:16:02Z",
+              "updatedAt": "2026-12-15T06:16:02Z"
+            }
+          ]
+        }
+      ]
     },
     {
       "number": 208,
